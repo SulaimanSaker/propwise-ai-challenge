@@ -1,0 +1,2 @@
+- [Step by step, commit only on approval](feedback-step-by-step-and-commit-approval.md) — small steps, report after each, never commit without an explicit yes
+- [Propwise build status](project-propwise-status.md) — core steps 1-6 done; next step 7 evals, then parts 6-10
