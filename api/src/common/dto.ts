@@ -1,4 +1,4 @@
-import type { Agency, Agent, Lead, Message, Property, Sale, Task } from '../entities';
+import type { Agency, Agent, AssistantAction, AssistantRun, AssignLeadPayload, FollowUpPayload, Lead, Message, Property, Sale, Task } from '../entities';
 
 // Response shapes. The web and mobile apps rely on these: change them only on purpose.
 
@@ -110,3 +110,43 @@ export function toTaskDto(task: Task) {
     createdAt: task.createdAt.toISOString(),
   };
 }
+
+/** A proposed action, as in the API contract: a follow-up task, or an agent suggestion (part 8). */
+export function toProposedActionDto(action: AssistantAction) {
+  if (action.type === 'assign_lead') {
+    const payload = action.payload as AssignLeadPayload;
+    return { id: action.id, type: action.type, status: action.status, agent: payload.agent, reason: payload.reason };
+  }
+  const payload = action.payload as FollowUpPayload;
+  return {
+    id: action.id,
+    type: action.type,
+    status: action.status,
+    task: payload.task,
+    needsClarification: payload.needsClarification,
+  };
+}
+export type ProposedActionDto = ReturnType<typeof toProposedActionDto>;
+
+/** An assistant run, as in the API contract (TASK.md). `error` only when the run failed. */
+export function toAssistantRunDto(run: AssistantRun, actions: AssistantAction[]) {
+  return {
+    id: run.id,
+    leadId: run.lead.id,
+    messageId: run.messageId,
+    messageIds: run.messageIds,
+    trigger: run.trigger,
+    status: run.status,
+    ...(run.status === 'failed' ? { error: run.error ?? 'The run failed.' } : {}),
+    requirements: run.requirements,
+    recommendations: run.recommendations,
+    summary: run.summary,
+    priceChecks: run.priceChecks,
+    proposedActions: [...actions].sort((a, b) => a.position - b.position).map(toProposedActionDto),
+    trace: run.trace,
+    createdAt: run.createdAt.toISOString(),
+    finishedAt: run.finishedAt ? run.finishedAt.toISOString() : null,
+    costUsd: Number(run.costUsd),
+  };
+}
+export type AssistantRunDto = ReturnType<typeof toAssistantRunDto>;

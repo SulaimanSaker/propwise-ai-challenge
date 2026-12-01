@@ -91,6 +91,19 @@ describe('CRM API (against the test database)', () => {
     }
   });
 
+  it('keeps a free-text search (q) inside the agency', async () => {
+    const token = await login('sara@marinabay.test');
+    for (const q of ['DKP', 'DKP-2001', 'Downtown', 'Marina']) {
+      const response = await request(app.getHttpServer())
+        .get('/properties')
+        .query({ q, limit: 100 })
+        .set('Authorization', `Bearer ${token}`)
+        .expect(200);
+      const references = response.body.items.map((property: { reference: string }) => property.reference);
+      expect(references.filter((reference: string) => !reference.startsWith('MBR-'))).toEqual([]);
+    }
+  });
+
   it('lets each agency use its own listing codes, and says nothing about the other agency', async () => {
     const token = await login('omar@desertkey.test');
     const listing = {
