@@ -31,6 +31,8 @@ Task spec: TASK.md (source of truth). Setup/commands: README.md. Decisions and s
 ## Working agreement
 - Plan first (/plan-part), then build in small commits: one part per commit, tests/evals in the same commit.
 - Loop per part: /plan-part -> approve -> save plan to docs/plans/<part>.md -> build -> /add-eval -> `pnpm check` -> /review-part -> commit -> NOTES.md.
+- After each step, update the status in NOTES.md and `docs/plans/next-steps.md` (done / next / open items), so any
+  session can continue from there. Start a new session by reading `docs/plans/next-steps.md`.
 - Real trade-offs get a short decision entry in NOTES.md (context, options, decision, consequences). Not every task needs one.
 - Don't claim done unless `pnpm check` passed. Say what you did NOT verify.
 - Never commit `.env`. Don't add dependencies without saying why.
