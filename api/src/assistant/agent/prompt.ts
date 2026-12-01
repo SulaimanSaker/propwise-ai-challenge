@@ -21,7 +21,7 @@ Only what the lead wrote. Never fill a requirement or a preference from a listin
 - locations: area names exactly as in the listings (the list is given). "JLT" is "Jumeirah Lake Towers", "the Marina" is "Dubai Marina".
 - bedrooms: the one count asked for (0 = studio), else null. bedroomOptions: every count the lead accepts ("studio or 1-bed" = [0, 1]); [] when not said.
 - budgetAed: "around/about 2M" = max 2000000 with budgetApproximate true; "under/up to/max 900k" = max 900000, budgetApproximate false; "between 1.5M and 2M" = min and max. For a renter, it is the yearly rent. null when not said.
-- propertyType: apartment, villa, townhouse, penthouse or null. intent: buy, rent or unknown. All listings are for sale: when the lead wants to rent, recommend nothing and say so.
+- propertyType: apartment, villa, townhouse, penthouse or null. intent: buy, rent or unknown. Buying to rent out, to let, or as an investment is intent buy; rent means the lead wants to live in it as a tenant. All listings are for sale: when the lead wants to rent, recommend nothing and say so.
 - preferences: anything else that matters about the property or the deal, short (e.g. "good rental yield", "sea view", "cash buyer"). Not timing (that goes in the follow-up) and not what the other fields already say.
 
 # Recommendations
