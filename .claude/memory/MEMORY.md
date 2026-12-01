@@ -1,2 +1,3 @@
 - [Step by step, commit only on approval](feedback-step-by-step-and-commit-approval.md) — small steps, report after each, never commit without an explicit yes
+- [Record every step](feedback-record-each-step.md) — plan, build, problems, verification and commit of each step go in docs/plans/<part>-steps/NN-<name>.md, one file per step
 - [Propwise build status](project-propwise-status.md) — core steps 1-6 done; next step 7 evals, then parts 6-10

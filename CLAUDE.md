@@ -33,6 +33,10 @@ Task spec: TASK.md (source of truth). Setup/commands: README.md. Decisions and s
 - Loop per part: /plan-part -> approve -> save plan to docs/plans/<part>.md -> build -> /add-eval -> `pnpm check` -> /review-part -> commit -> NOTES.md.
 - After each step, update the status in NOTES.md and `docs/plans/next-steps.md` (done / next / open items), so any
   session can continue from there. Start a new session by reading `docs/plans/next-steps.md`.
+- Record each step in its own file, `docs/plans/<part>-steps/NN-<name>.md`, plus a row in that folder's README.md
+  (`docs/plans/core-steps/` is the example): goal, plan at the start, what was built, problems found and fixed, how it
+  was verified and what was not, commit. Write it before asking to commit and include it in that step's commit.
+  `docs/plans/<part>.md` stays the approved up-front plan.
 - Real trade-offs get a short decision entry in NOTES.md (context, options, decision, consequences). Not every task needs one.
 - Don't claim done unless `pnpm check` passed. Say what you did NOT verify.
 - Prove new tests can fail: for the key behaviours of a step, break the code on purpose, run the test, see it fail,

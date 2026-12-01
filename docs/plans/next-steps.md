@@ -10,11 +10,15 @@ continue from here. Unlike `docs/plans/<part>.md`, which record what was intende
   NOT verified, then stop.
 - Never `git commit` until the user explicitly approves that commit.
 - Prefer the Edit/Write tools over shell or node scripts for code changes.
+- Record each step in its own file before asking to commit, plus a row in the folder's README.md: step 7 is
+  `docs/plans/core-steps/07-evals.md`; part 6 starts `docs/plans/part-6-steps/`. Follow the format of the files in
+  `docs/plans/core-steps/`.
 - Read first: CLAUDE.md, TASK.md, README.md; NOTES.md (D1, open D2, judgement calls, fixes, "Missing or weak");
   `docs/plans/core.md`; `git log --oneline`.
 
 ## Done
-Core assistant (TASK.md 1-5), steps 1-6:
+Core assistant (TASK.md 1-5), steps 1-6. Full record per step (plan, build, problems, verification):
+`docs/plans/core-steps/` (index in its README.md, one file per step).
 1. `assistant_runs` / `assistant_actions` tables (one running run per lead: partial unique index; `task_id` unique).
 2. `api/src/assistant/logic/`: pure dates, listing-checks, areas, recommendations, cost (+ `boundary.spec.ts`).
 3. `api/src/assistant/agent/`: prompt, zod schemas and tool definitions, tools (wrap the agency-scoped
