@@ -17,7 +17,7 @@ _(update per part)_
 _(only real trade-offs: `## D<n>: title` with Context, Options, Decision, Consequences)_
 
 ## How I worked with AI tools
-- Workflow: `/plan-part` -> approve -> build -> `/add-eval` -> `pnpm check` -> `/review-part` -> commit. See CLAUDE.md and `.claude/`.
+- Workflow: `/plan-part` -> approve -> plan saved to `docs/plans/` -> build -> `/add-eval` -> `pnpm check` -> `/review-part` -> commit. See CLAUDE.md and `.claude/`.
 - Guard hook (`.claude/hooks/guard.mjs`): blocks `.env` and existing-migration edits, and `git commit` while api typecheck/unit tests fail.
 - Code brought in from before today: none.
 

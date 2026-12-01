@@ -16,4 +16,8 @@ Do NOT write code. Output a plan of at most 25 lines:
 If the plan involves a real trade-off (more than one reasonable approach), also draft a decision entry for NOTES.md:
 `## D<n>: <title>` with Context, Options, Decision, Consequences (5-8 lines). Skip this when there is no real choice.
 
-Stop and wait for approval.
+Stop and wait for approval. Do not write any file before I approve.
+
+After I approve, save the approved plan (without the "Open questions" section, with any answers folded in) to
+`docs/plans/<part>.md`, where `<part>` is `core` or `part-N`. Add the decision entry, if any, to NOTES.md under "Decisions".
+Don't update the plan file later as the code changes; it records what was intended. The plan file is committed with the part.
