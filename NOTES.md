@@ -55,6 +55,27 @@ _(only real trade-offs: `## D<n>: title` with Context, Options, Decision, Conseq
 - Workflow: `/plan-part` -> approve -> plan saved to `docs/plans/` -> build -> `/add-eval` -> `pnpm check` -> `/review-part` -> commit. See CLAUDE.md and `.claude/`.
 - Guard hook (`.claude/hooks/guard.mjs`): blocks `.env` and existing-migration edits, and `git commit` while api typecheck/unit tests fail.
 - Code brought in from before today: none.
+- Step by step: each core step was planned, built, checked and explained before I approved its commit
+  (`git log` shows one commit per step). The approved plan is in `docs/plans/core.md`; the living handoff for the next
+  session is `docs/plans/next-steps.md`.
+
+### How the AI's work was checked (core part)
+- **Proving the tests can fail.** Tests that pass on the first run prove little, so the code was broken on purpose and the
+  tests had to fail: dates using the server's timezone, no `available` check, no typo-price check (5 failures);
+  a broken tool treated as the model's mistake (1); data blocks without `<`/`>` escaping (2); a runtime Nest import in
+  `logic/` (the boundary test). One mutation silently did not apply (shell quoting); it was noticed and redone rather
+  than counted as a pass.
+- **An e2e test found a security bug in the starting code:** `GET /properties?q=` showed other agencies' listings
+  (see "Fixes to the starting code"). The regression test was shown to fail on the old code.
+- **Generated code was read, not trusted:** the first generated migration had `default [object Object]`; a migration
+  generated against a half-reset database tried to recreate every table. Both were deleted (never applied) and redone.
+- **The boundary test caught my own slip:** an import rewrite pointed `logic/recommendations.ts` out of its folder and back.
+- **Live runs on the real model changed the prompt:** 10 seed leads run through Haiku 5.5. Three fixes came from reading
+  the results: "around 2M" was searched too narrowly (missed the best-yield MBR-1001), a preference was taken from a
+  listing description ("lake view"), and timing leaked into preferences. Each fix was re-run and confirmed.
+- **Checked in the real UI:** web approve in Chrome (task appears, survives a reload), mobile reject in the Expo web
+  build (no task). A hydration warning was traced to a browser extension, not our code.
+- **Honest about what was not verified:** listed after every step and in "Missing or weak".
 
 ## Missing or weak
 _(be honest)_

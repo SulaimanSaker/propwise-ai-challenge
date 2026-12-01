@@ -15,6 +15,8 @@ Check, citing file:line:
 - Dates: computed in code in Asia/Dubai? Weekend and "unclear" handled?
 - Concurrency/idempotency: duplicate messageId, parallel runs, budget race, check-then-act without a lock/transaction?
 - Contract: shapes match TASK.md and api/src/common/dto.ts; trace has output/error/durationMs.
-- Tests/evals: does each new behaviour have an assertion that would fail if it broke?
+- Tests/evals: does each new behaviour have an assertion that would fail if it broke? For the 3 most important new
+  behaviours, name the smallest code change that would break each (e.g. "drop the `status !== 'available'` check")
+  and the test that would catch it, or say that none would. Check the builder's report for a mutation check of each.
 
 Report: BLOCKERS / SHOULD FIX / NITS. Be concrete; write "none" for a section that is clean.

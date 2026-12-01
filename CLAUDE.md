@@ -35,5 +35,8 @@ Task spec: TASK.md (source of truth). Setup/commands: README.md. Decisions and s
   session can continue from there. Start a new session by reading `docs/plans/next-steps.md`.
 - Real trade-offs get a short decision entry in NOTES.md (context, options, decision, consequences). Not every task needs one.
 - Don't claim done unless `pnpm check` passed. Say what you did NOT verify.
+- Prove new tests can fail: for the key behaviours of a step, break the code on purpose, run the test, see it fail,
+  then restore. Back the file up first (never `git checkout`/`git stash` a file with uncommitted work), and confirm the
+  mutation really changed the file and the restore really brought it back. Report the result.
 - Never commit `.env`. Don't add dependencies without saying why.
 - Anything left out or weak goes in NOTES.md, honestly.

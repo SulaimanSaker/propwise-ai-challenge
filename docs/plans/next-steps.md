@@ -97,6 +97,21 @@ ask to commit.
   - the button gets a 429 and no run is saved;
   - a WhatsApp run is saved as `failed`.
 
+## Pitfalls on this machine (Windows, Git Bash)
+- Git Bash's `/tmp` is not the folder Node sees: a file written to `/tmp` from bash is "not found" from `node`.
+  Use the scratchpad or a repo path.
+- A tsx script that imports the ORM / services directly hung (decorator metadata). Boot through Nest
+  (`Test.createTestingModule({ imports: [AppModule] })`) as the e2e tests do.
+- A failed `pnpm db:reset` leaves the database half-dropped; a migration generated then recreates every table.
+  Reset to the committed migrations first, then run `pnpm -C api db:migration:create`. Read every generated migration
+  (one had `default [object Object]` from an object initialiser on a json column).
+- A running API reads `api/.env` at start: restart it after a `.env` change.
+- `sed` with nested quotes can silently change nothing. When a change must happen (e.g. a mutation check), confirm
+  the file actually changed.
+- Stopping processes may be blocked by the permission classifier; stopping one you started yourself
+  (`taskkill //PID <pid> //F`) worked.
+- Live checks: `node api/scripts/live-run.mjs <leadKey> [baseUrl]` runs one seed lead against a running API.
+
 ## Open items
 - `pnpm dev:api` reported "Asia/Dubai" on `/health` on this Windows machine, though `TZ=UTC node ...` sees UTC.
   Find out why before the demo (the graders run `TZ=UTC pnpm dev:api`).
@@ -106,5 +121,4 @@ ask to commit.
   - a test API on :3011 (`TZ=UTC PORT=3011 node api/dist/main`).
 
   Ask before stopping a process you didn't start.
-- For live checks, a scratchpad script `live-run.mjs` (`node live-run.mjs <leadKey> [baseUrl]`) ran one lead and
-  printed the result. The scratchpad may have been cleared; recreate it if needed.
+- For live checks, `api/scripts/live-run.mjs` runs one seed lead and prints the result (see Pitfalls).
