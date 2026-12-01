@@ -78,6 +78,78 @@ export interface Page<T> {
   total: number;
 }
 
+// The AI assistant (TASK.md API contract). Mirrors toAssistantRunDto in api/src/common/dto.ts.
+
+export interface AssistantRequirements {
+  locations: string[];
+  bedrooms: number | null;
+  budgetAed: { min: number | null; max: number | null };
+  propertyType: Property['type'] | null;
+  intent: 'buy' | 'rent' | 'unknown';
+  preferences: string[];
+}
+
+export interface AssistantRecommendation {
+  propertyId: string;
+  reason: string;
+  reference: string;
+  title: string;
+  priceAed: number;
+  grossYieldPct: number | null;
+}
+
+export type ActionStatus = 'pending_approval' | 'approved' | 'rejected';
+
+export interface FollowUpAction {
+  id: string;
+  type: 'create_follow_up_task';
+  status: ActionStatus;
+  task: { title: string; notes: string | null; dueAt: string | null };
+  needsClarification: string | null;
+}
+
+export interface AgentSuggestionAction {
+  id: string;
+  type: 'assign_lead';
+  status: ActionStatus;
+  agent: { id: string; name: string };
+  reason: string;
+}
+
+export type ProposedAction = FollowUpAction | AgentSuggestionAction;
+
+export interface TraceEntry {
+  tool: string;
+  input: unknown;
+  output?: unknown;
+  error?: string;
+  durationMs: number;
+}
+
+export interface AssistantRun {
+  id: string;
+  leadId: string;
+  messageId: string;
+  messageIds: string[];
+  trigger: 'manual' | 'whatsapp';
+  status: 'running' | 'completed' | 'failed';
+  error?: string;
+  requirements: AssistantRequirements;
+  recommendations: AssistantRecommendation[];
+  summary: string;
+  priceChecks: unknown[];
+  proposedActions: ProposedAction[];
+  trace: TraceEntry[];
+  createdAt: string;
+}
+
+export interface DecisionResult {
+  action: ProposedAction;
+  task?: Task;
+  lead?: Lead;
+  warnings?: string[];
+}
+
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
 
 export class ApiError extends Error {
@@ -128,4 +200,13 @@ export const api = {
   updateTask: (token: string, taskId: string, changes: Partial<Pick<Task, 'status'>>) =>
     request<Task>(`/tasks/${taskId}`, token, { method: 'PATCH', body: JSON.stringify(changes) }),
   getProperty: (token: string, propertyId: string) => request<Property>(`/properties/${propertyId}`, token),
+  /** The lead's assistant runs, newest first. */
+  listRuns: (token: string, leadId: string) => request<AssistantRun[]>(`/leads/${leadId}/assistant/runs`, token),
+  /** Analyses the lead's latest message. Answers with the finished run (it can take up to a minute). */
+  startRun: (token: string, leadId: string) =>
+    request<AssistantRun>(`/leads/${leadId}/assistant/runs`, token, { method: 'POST', body: '{}' }),
+  decideAction: (token: string, leadId: string, runId: string, actionId: string, decision: 'approve' | 'reject') =>
+    request<DecisionResult>(`/leads/${leadId}/assistant/runs/${runId}/actions/${actionId}/${decision}`, token, {
+      method: 'POST',
+    }),
 };
