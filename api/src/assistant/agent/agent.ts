@@ -2,11 +2,11 @@
 // Every tool call goes in the trace. A model or tool failure ends the run as failed: it is never "nothing found".
 
 import Anthropic from '@anthropic-ai/sdk';
-import type { RunTraceEntry } from '../entities';
-import { callCostUsd } from './cost';
+import type { RunTraceEntry } from '../../entities';
+import { callCostUsd } from '../logic/cost';
 import { ModelClient } from './model-client';
 import { asData, buildUserMessage, LeadContext, SYSTEM_PROMPT } from './prompt';
-import { SubmitAnalysisInput, submitAnalysisInput, TOOL_DEFINITIONS, TOOL_NAMES } from './schemas';
+import { SubmitAnalysisInput, submitAnalysisInput, TOOL_DEFINITIONS, TOOL_NAMES, zodMessage } from './schemas';
 import { ToolInputError, ToolSet } from './tools';
 
 /** Model calls per run. A normal run needs 2-4. */
@@ -45,10 +45,6 @@ export class AgentError extends Error {
 function errorText(error: unknown): string {
   if (error instanceof Anthropic.APIError) return `${error.status ?? 'no status'} ${error.message}`;
   return error instanceof Error ? error.message : String(error);
-}
-
-function zodMessage(error: { issues: Array<{ path: PropertyKey[]; message: string }> }): string {
-  return error.issues.map((issue) => `${issue.path.join('.') || 'input'}: ${issue.message}`).join('; ');
 }
 
 export interface RunAgentOptions {

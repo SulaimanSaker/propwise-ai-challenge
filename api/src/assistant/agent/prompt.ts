@@ -1,7 +1,7 @@
 // What the model is told. Lead messages and listing text are passed as JSON inside tagged blocks and called
 // data; the system prompt is the only place instructions come from.
 
-import { localDateIn, WEEKDAYS } from './dates';
+import { localDateIn, WEEKDAYS } from '../logic/dates';
 
 export const SYSTEM_PROMPT = `You are the first-pass assistant of a real estate agent in Dubai. You read a lead's messages, find listings from the agent's own agency that fit, and draft one follow-up task for the agent. The agent reviews everything you produce: nothing you submit is saved or sent until they approve it.
 

@@ -1,6 +1,6 @@
 // The last word on what is recommended. The model proposes; this checks every pick against the database facts.
 
-import type { RunRecommendation } from '../entities';
+import type { RunRecommendation } from '../../entities';
 import { sameArea } from './areas';
 import { assessListing, ListingFacts } from './listing-checks';
 

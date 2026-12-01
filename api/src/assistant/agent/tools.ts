@@ -2,10 +2,10 @@
 // from the logged-in agent, and never comes from the model. No tool can write anything.
 
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { toPropertyDto } from '../common/dto';
-import { PropertiesService } from '../properties/properties.service';
-import { assessListing, findDuplicates } from './listing-checks';
-import { getPropertyInput, searchPropertiesInput, TOOL_NAMES } from './schemas';
+import { toPropertyDto } from '../../common/dto';
+import { PropertiesService } from '../../properties/properties.service';
+import { assessListing, findDuplicates } from '../logic/listing-checks';
+import { getPropertyInput, searchPropertiesInput, TOOL_NAMES, zodMessage } from './schemas';
 
 type PropertyDto = ReturnType<typeof toPropertyDto>;
 
@@ -17,10 +17,6 @@ export class ToolInputError extends Error {}
 export interface ToolSet {
   /** Runs a tool. Throws ToolInputError for the model's mistakes; anything else is a real failure. */
   execute(name: string, input: unknown): Promise<unknown>;
-}
-
-function zodMessage(error: { issues: Array<{ path: PropertyKey[]; message: string }> }): string {
-  return error.issues.map((issue) => `${issue.path.join('.') || 'input'}: ${issue.message}`).join('; ');
 }
 
 /** What the model sees about a listing: the facts plus what code worked out about them. */

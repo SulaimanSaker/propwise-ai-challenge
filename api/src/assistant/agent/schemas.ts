@@ -3,8 +3,8 @@
 
 import type Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
-import { PROPERTY_STATUSES, PROPERTY_TYPES } from '../entities';
-import { FollowUpWhen, WEEKDAYS } from './dates';
+import { PROPERTY_STATUSES, PROPERTY_TYPES } from '../../entities';
+import { FollowUpWhen, WEEKDAYS } from '../logic/dates';
 
 const aed = z.number().int().min(0).max(1_000_000_000);
 
@@ -83,6 +83,11 @@ export type SearchPropertiesInput = z.infer<typeof searchPropertiesInput>;
 export type GetPropertyInput = z.infer<typeof getPropertyInput>;
 export type SubmitAnalysisInput = z.infer<typeof submitAnalysisInput>;
 export type FollowUpWhenInput = z.infer<typeof followUpWhenInput>;
+
+/** A zod error as one line the model can act on: "recommendations.0.propertyId: Invalid UUID". */
+export function zodMessage(error: z.ZodError): string {
+  return error.issues.map((issue) => `${issue.path.join('.') || 'input'}: ${issue.message}`).join('; ');
+}
 
 /** The flat model shape to the typed union. A kind without the field it needs becomes "unclear", never a guess. */
 export function toFollowUpWhen(input: FollowUpWhenInput): FollowUpWhen {
